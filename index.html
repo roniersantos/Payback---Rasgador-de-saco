@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Análise de payback - Abridor de sacarias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary-blue:#00549A; --braskem-color:#FFC107; --accent-green:#28a745; --accent-red:#E74C3C;
+      --white:#fff; --light-bg:#F8F9FA; --dark-text:#212529; --light-text:#6c757d; --border:#dee2e6; --shadow:0 4px 15px rgba(0,0,0,.07);
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--light-bg);color:var(--dark-text);margin:0;padding:24px}
+    .container{max-width:1400px;margin:auto}
+    .card{background:var(--white);padding:24px 28px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:22px}
+
+    header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:4px solid var(--primary-blue);padding-bottom:14px}
+    header .logo{max-height:70px}
+    header .title-group{text-align:right}
+    header h1{margin:0;font-size:1.8rem;font-weight:700;color:var(--primary-blue)}
+    
+    .section-title{font-size:1.5rem;font-weight:600;margin:10px 0 18px}
+    .controls-container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px;padding:12px;background:var(--light-bg);border-radius:8px}
+    .control-group{display:flex;gap:10px;align-items:center}
+    .control-group label{font-weight:600}
+
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .analysis-card{background:var(--light-bg);padding:18px;border-radius:10px;text-align:center}
+    .analysis-card h3{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--light-text)}
+    .analysis-card .value{font-size:1.6rem;font-weight:700}
+    .analysis-card .subline{margin-top:8px;font-size:1rem;font-weight:600}
+    .analysis-card .positive{color:var(--accent-red)}
+    .analysis-card .negative{color:var(--accent-green)}
+    .analysis-card .supplier{font-size:.95rem;font-weight:400;margin-top:2px;color:#555}
+
+    select.control-select {
+      padding: 8px 14px;
+      font-size: .95rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:.95rem;color:var(--light-text);text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <img src="https://empresas.tramontina.com.br/webruntime/org-asset/ef4c16ca4b/resource/0818c0000030FTI" alt="Logo Tramontina" class="logo">
+        <div class="title-group">
+          <h1>Análise de payback - Abridor de sacarias</h1>
+        </div>
+      </header>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Comparativo de Custo Unitário</h2>
+      <div class="grid-3">
+        <div class="analysis-card">
+          <h3>Custo HP500N</h3>
+          <p class="value" id="cost-hp500n">R$ 6,16</p>
+          <p class="subline">&nbsp;</p>
+        </div>
+        <div class="analysis-card">
+          <h3>Custo H301</h3>
+          <p class="value" id="cost-h301">R$ 7,23</p>
+          <p class="subline">&nbsp;</p>
+        </div>
+        <div class="analysis-card">
+          <h3>Diferença (Saving)</h3>
+          <p class="value negative" id="percent-diff">--</p>
+          <p class="subline" id="unit-diff">--</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Projeção de Custo Evitado</h2>
+      <div class="controls-container">
+        <div class="control-group">
+          <label for="projection-months">Selecione o Período:</label>
+          <select id="projection-months" class="control-select">
+            <option value="1">1 Mês</option>
+            <option value="2">2 Meses</option>
+            <option value="3">3 Meses</option>
+            <option value="4">4 Meses</option>
+            <option value="5">5 Meses</option>
+            <option value="6">6 Meses</option>
+            <option value="7">7 Meses</option>
+            <option value="8">8 Meses</option>
+            <option value="9">9 Meses</option>
+            <option value="10">10 Meses</option>
+            <option value="11">11 Meses</option>
+            <option value="12" selected>1 Ano (12 Meses)</option>
+          </select>
+        </div>
+      </div>
+      <div class="analysis-card" style="margin-top: 20px; padding: 30px;">
+        <h3>Custo Evitado (Economia Total)</h3>
+        <p class="value negative" id="projection-value" style="font-size: 2.5rem;">R$ 0,00</p>
+        <p class="subline" id="projection-subline">Baseado em um volume mensal de -- kg</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Análise de Payback (Abridor de Sacarias)</h2>
+      <div class="grid-3">
+        <div class="analysis-card">
+          <h3>Investimento</h3>
+          <p class="value" id="investment-value">R$ 278.000,00</p>
+        </div>
+        <div class="analysis-card">
+          <h3>Economia Mensal Estimada</h3>
+          <p class="value negative" id="monthly-saving">R$ 0,00</p>
+        </div>
+        <div class="analysis-card">
+          <h3>Tempo de Payback</h3>
+          <p class="value" id="payback-time">--</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Dashboard de simulação de custos e payback.</p>
+    </footer>
+  </div>
+
+  <script>
+    // ====== DADOS DE ENTRADA ======
+    const COST_HP500N = 6.16;
+    const COST_H301 = 7.23;
+    const INVESTMENT = 278000;
+
+    // !! VOLUME ATUALIZADO !!
+    const MONTHLY_VOLUME_KG = 12500; // 12,5 toneladas
+    // =============================
+
+    // ====== Helpers ======
+    const formatBRL = (v) => (Number.isFinite(v) ? v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}) : '—');
+    const formatKG  = (v) => (Number.isFinite(v) ? v.toLocaleString('pt-BR') : '—');
+    
+    function formatPayback(totalMonths) {
+      if (!Number.isFinite(totalMonths) || totalMonths <= 0) return '—';
+      if (totalMonths < 1) return 'Menos de 1 mês';
+
+      const years = Math.floor(totalMonths / 12);
+      // Arredonda o número de meses para 1 casa decimal
+      const months = parseFloat((totalMonths % 12).toFixed(1));
+
+      let parts = [];
+      if (years > 0) parts.push(`${years} ano${years > 1 ? 's' : ''}`);
+      if (months > 0) parts.push(`${months} mes${months > 1 ? 'es' : ''}`);
+      
+      return parts.join(' e ');
+    }
+
+    // ====== Cálculos ======
+    const diffPerKg = COST_H301 - COST_HP500N;
+    const percentDiff = (diffPerKg / COST_H301) * 100;
+    const monthlySaving = Number.isFinite(MONTHLY_VOLUME_KG) ? diffPerKg * MONTHLY_VOLUME_KG : 0;
+    const paybackMonths = (monthlySaving > 0) ? (INVESTMENT / monthlySaving) : 0;
+
+    // ====== Funções de Atualização ======
+
+    // 1. Card de Diferença
+    function updateDifferenceCard() {
+      document.getElementById('cost-hp500n').textContent = formatBRL(COST_HP500N);
+      document.getElementById('cost-h301').textContent = formatBRL(COST_H301);
+      
+      document.getElementById('percent-diff').textContent = `${percentDiff.toFixed(1)}% mais barato`;
+      document.getElementById('unit-diff').textContent = `${formatBRL(diffPerKg)} / kg`;
+    }
+
+    // 2. Projeção de Custo
+    function updateProjection() {
+      const projectionSelector = document.getElementById('projection-months');
+      const numMonths = parseInt(projectionSelector.value, 10);
+      
+      const totalSaving = monthlySaving * numMonths;
+
+      document.getElementById('projection-value').textContent = formatBRL(totalSaving);
+      
+      const volumeText = MONTHLY_VOLUME_KG ? formatKG(MONTHLY_VOLUME_KG) : '—';
+      document.getElementById('projection-subline').textContent = `Baseado em um volume mensal de ${volumeText} kg`;
+    }
+
+    // 3. Payback
+    function updatePayback() {
+      document.getElementById('investment-value').textContent = formatBRL(INVESTMENT);
+      document.getElementById('monthly-saving').textContent = formatBRL(monthlySaving);
+      document.getElementById('payback-time').textContent = formatPayback(paybackMonths);
+    }
+
+    // ====== Eventos ======
+    document.getElementById('projection-months').addEventListener('change', updateProjection);
+
+    // ====== Init ======
+    window.onload = () => {
+      updateDifferenceCard();
+      updateProjection();
+      updatePayback();
+    };
+  </script>
+</body>
+</html>
